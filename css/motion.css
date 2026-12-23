@@ -1,0 +1,249 @@
+/* 首屏仍是普通页面内容，禁用 JS 或动画时无需等待。 */
+#main:focus { outline:none }
+.home .cover {
+  position:relative;
+  isolation:isolate;
+  background:#e3ecf6;
+  color:#182f47;
+  border:0;
+  --veil:radial-gradient(ellipse at 50% 43%, #f6fbff9e, transparent 55%),
+    linear-gradient(#eaf3f95e, transparent 65%, #eff5fa6e 83%, var(--paper));
+}
+[data-theme=dark] .home .cover {
+  background:#16273c;
+  color:#f0f6ff;
+  --veil:radial-gradient(ellipse at 52% 39%, #233a5444, #0e213355 68%),
+    linear-gradient(#0d192be6, #1529449c 58%, #10203899 68%, var(--paper) 100%);
+}
+.cover>.wrap {
+  min-height:100vh;
+  min-height:100svh;
+  display:grid;
+  grid-template-rows:auto 1fr auto;
+}
+.winter,.forest,.snow,.winter::after {
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+}
+.winter { overflow:hidden; z-index:-1 }
+.forest {
+  inset:-3%;
+  background:url('/images/background.jpg') center 54%/cover;
+  transform:translate3d(0,var(--drift,0px),0);
+}
+.winter::after { content:""; background:var(--veil) }
+.snow { width:100%; height:100%; z-index:1 }
+.cover .hero {
+  align-self:center;
+  text-align:center;
+  padding:64px 0 clamp(80px,15svh,190px);
+}
+.ridgeline { display:block; width:clamp(116px,13vw,180px); margin:0 auto 20px; color:var(--blue) }
+.ridgeline circle { fill:#c48256 }
+[data-theme=dark] .ridgeline circle { fill:#ffdaaa; filter:drop-shadow(0 0 6px #ffca84a8) }
+.cover .hero h1 {
+  font:600 clamp(24px,7.95vw,54px)/1.4 var(--serif);
+  letter-spacing:.065em;
+  padding-left:.065em;
+  margin:auto;
+  width:fit-content;
+}
+.cover .hero h1 span { display:inline-block; position:relative }
+.cover-topics {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-wrap:wrap;
+  margin-top:21px;
+  gap:0 clamp(30px,4vw,50px);
+  font-size:clamp(14px,1.2vw,17px);
+  letter-spacing:.08em;
+}
+.cover-topics a { position:relative; line-height:44px; white-space:nowrap }
+.cover-topics a+a::before {
+  content:"";
+  position:absolute;
+  top:50%;
+  right:calc(100% + clamp(15px,2vw,25px));
+  width:3px;
+  height:3px;
+  border-radius:50%;
+  background:var(--accent);
+}
+.cover-topics a::after {
+  content:"";
+  position:absolute;
+  inset:auto .08em 6px 0;
+  height:1px;
+  background:currentColor;
+  transform:scaleX(0);
+}
+.cover-topics a:is(:hover,:focus-visible)::after { transform:scaleX(1) }
+.cover .hero p { margin:21px auto 0; font-size:clamp(15px,1.22vw,19px); letter-spacing:.08em; color:inherit; text-wrap:balance }
+.cover-foot {
+  display:grid;
+  grid-template-columns:1fr auto 1fr;
+  align-items:center;
+  gap:12px;
+  padding:0 0 clamp(32px,6svh,74px);
+}
+.latest { grid-column:1; display:grid; justify-self:start; min-width:0; max-width:100%; gap:5px }
+.latest small { color:var(--blue); font-size:12px; letter-spacing:.16em }
+.latest span { overflow:hidden; white-space:nowrap; text-overflow:ellipsis; font-weight:500 }
+.descend { grid-column:2; display:grid; justify-items:center; gap:10px; font-size:13px; letter-spacing:.18em; padding:8px 14px }
+.descend svg { margin-left:-.18em }
+.motion-switch {
+  grid-column:3;
+  justify-self:end;
+  width:42px;
+  height:42px;
+  display:grid;
+  place-items:center;
+  border:1px solid currentColor;
+  border-radius:50%;
+  color:var(--blue);
+}
+.motion-switch:hover { color:var(--paper); background:var(--blue); border-color:var(--blue) }
+.motion-switch .play,[data-motion=off] .motion-switch .pause { display:none }
+[data-motion=off] .motion-switch .play { display:inline }
+.cover + main { padding-top:18px }
+.cover + main .topics { margin-top:0 }
+
+/* 列表保持原有尺寸，突出当前行，不挤动相邻文章。 */
+.row { position:relative; isolation:isolate; --glint:#a7cdea67; --edge:22px }
+[data-theme=dark] .row { --glint:#5187b451 }
+.row::before,.row::after {
+  content:"";
+  position:absolute;
+  pointer-events:none;
+  z-index:-1;
+  opacity:0;
+}
+.row::before {
+  inset:2px calc(-1 * var(--edge));
+  border-radius:12px;
+  background:radial-gradient(ellipse 270px 160px at calc(var(--spot,75%) + var(--edge)) 45%, var(--glint), transparent),var(--wash);
+  box-shadow:0 10px 32px -18px #244d725e;
+}
+.row::after {
+  left:calc(-1 * var(--edge));
+  top:28%;
+  bottom:28%;
+  width:3px;
+  background:var(--blue);
+  border-radius:4px;
+  transform:scaleY(.2);
+}
+.row svg { box-sizing:content-box; padding:9px; margin:-9px; border-radius:50% }
+.row b { background:linear-gradient(currentColor,currentColor) left bottom/0 1px no-repeat; padding-bottom:3px }
+.row:is(:hover,:focus-visible,:active)::before,
+.row:is(:hover,:focus-visible,:active)::after { opacity:1; transform:none }
+.row:is(:hover,:focus-visible,:active) { color:var(--blue) }
+.row:is(:hover,:focus-visible,:active) b { background-size:100% 1px }
+.row:is(:hover,:focus-visible,:active) svg { color:var(--paper); background:var(--blue); transform:none }
+
+@media (max-width:760px) {
+  .cover .hero { padding:50px 0 12svh }
+  .cover-topics { margin-top:15px }
+  .cover .hero p { max-width:15.5em; line-height:2; font-size:14px; margin-top:16px; text-wrap:wrap }
+  .ridgeline { width:116px; margin-bottom:16px }
+  .cover-foot { padding-bottom:calc(28px + env(safe-area-inset-bottom)) }
+  .latest { display:none }
+  .motion-switch { width:38px; height:38px }
+  .row { --edge:11px }
+  .row svg { padding:6px; margin:-6px }
+}
+@media (max-height:520px) {
+  .cover .hero { padding:20px 0 26px }
+  .cover .hero h1 { font-size:min(7.95vw,42px) }
+  .cover-topics { margin-top:6px }
+  .cover .hero p { margin-top:12px }
+  .cover-foot { padding-bottom:14px }
+  .ridgeline { margin-bottom:10px; width:108px }
+}
+@keyframes landscape-in {
+  from { scale:1.095; opacity:.15 }
+}
+@keyframes draw {
+  from { stroke-dashoffset:1 }
+}
+@keyframes type-in {
+  0% { opacity:0; transform:translateY(.24em) scale(.86) }
+  45% { opacity:1; transform:translateY(-.05em) scale(1.04) }
+  100% { opacity:1; transform:none }
+}
+@keyframes caret {
+  from,to { opacity:1 }
+}
+@keyframes last-caret {
+  0%,50% { opacity:1 }
+  51%,100% { opacity:0 }
+}
+@keyframes lift {
+  from { opacity:0; transform:translateY(14px) }
+}
+@keyframes beckon {
+  0%,100% { transform:translateY(-2px) }
+  50% { transform:translateY(5px) }
+}
+@keyframes enter-row {
+  from { opacity:.25; translate:0 23px }
+  to { opacity:1; translate:0 0 }
+}
+
+@media (prefers-reduced-motion:no-preference) {
+  :root:not([data-motion=off]) {
+    --ease-out:cubic-bezier(.2,.75,.22,1);
+    --brief:.32s var(--ease-out);
+  }
+  :root:not([data-motion=off]) .cover:not(.settled) {
+    .forest { animation:landscape-in 1.9s var(--ease-out) backwards }
+    .ridgeline path { stroke-dasharray:1; animation:draw 1.25s var(--ease-out) backwards }
+    .ridgeline circle { animation:lift .85s .24s var(--ease-out) backwards }
+    /* 字符预先占位，光标跟随正在输入的字，末尾闪两次后消失。 */
+    .hero h1 span { animation:type-in .29s ease-out var(--start) backwards }
+    .hero h1 span::after {
+      content:"";
+      position:absolute;
+      right:0;
+      top:.24em;
+      height:.92em;
+      width:2px;
+      background:var(--blue);
+      opacity:0;
+      animation:caret var(--hold) linear var(--start);
+    }
+    .hero h1 span:last-child::after { animation:last-caret .64s linear var(--start) 2 }
+    .cover-topics,.hero p { animation:lift .7s 1.45s var(--ease-out) backwards }
+  }
+  :root:not([data-motion=off]) .cover {
+    .descend svg { animation:beckon 2.3s ease-in-out infinite }
+    .cover-topics a::after { transition:transform var(--brief) }
+    .latest span,.motion-switch { transition:transform var(--brief) }
+    .latest:hover span { transform:translateX(5px) }
+  }
+  :root:not([data-motion=off]) .row {
+    transition:color var(--brief);
+    &::before { transform:scale(.98,.91); transition:opacity .2s,transform var(--brief) }
+    &::after { transition:opacity .2s,transform var(--brief) }
+    &:is(:hover,:focus-visible,:active)::before { transform:none }
+    div { transition:transform var(--brief) }
+    b { transition:background-size .46s var(--ease-out) }
+    svg { transition:transform .4s var(--ease-out),color .18s,background-color .18s }
+    &:is(:hover,:focus-visible) svg { transform:rotate(-35deg) scale(1.04) }
+  }
+  @media (min-width:761px) {
+    :root:not([data-motion=off]) .row:is(:hover,:focus-visible) div { transform:translateX(8px) }
+  }
+  @supports (animation-timeline:view()) {
+    :root:not([data-motion=off]) .home .row:not(:focus-visible) {
+      animation:enter-row linear both;
+      animation-timeline:view();
+      animation-range:entry 0% entry 85%;
+    }
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  .motion-switch { display:none }
+}

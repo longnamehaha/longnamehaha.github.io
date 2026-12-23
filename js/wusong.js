@@ -29,6 +29,23 @@
   });
   updateTheme();
 
+  for (const button of all('.contacts button')) {
+    const value = button.closest('li').querySelector('strong');
+    let timer;
+    button.hidden = false;
+    button.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(value.textContent);
+        button.textContent = '已复制';
+      } catch {
+        getSelection().selectAllChildren(value);
+        button.textContent = '请手动复制';
+      }
+      clearTimeout(timer);
+      timer = setTimeout(() => { button.textContent = '复制'; }, 2000);
+    };
+  }
+
   // 不蒜子原脚本使用协议相对地址。在本地 HTTP 预览时也使用 HTTPS，
   // 保留完整的页面路径，以便沿用原来的文章统计。
   if ($('#busuanzi_value_site_pv')) {

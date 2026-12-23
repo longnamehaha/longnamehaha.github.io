@@ -57,8 +57,7 @@ a:hover,button:hover { color:var(--blue) }
 .row b { font-size:21px; line-height:1.5; font-weight:600; letter-spacing:.015em }
 .row p { margin:5px 0 0; color:var(--grey); font-size:14px; letter-spacing:.02em }
 .row small { color:var(--blue); font-size:14px }
-.row svg { color:var(--accent); transition:transform .25s }
-.row:hover svg { transform:translateX(5px); color:var(--blue) }
+.row svg { color:var(--accent) }
 .year { font:32px Georgia; margin:36px 0 12px; color:var(--blue) }
 .archive .row { padding:17px 0 }
 .archive .row b { font-size:17px }
@@ -138,6 +137,30 @@ article { min-width:0; font-size:17px; line-height:1.97; color:var(--text); over
 .exchange dl { display:grid; grid-template-columns:auto 1fr; gap:10px 30px; border-left:2px solid var(--accent); padding:4px 20px; margin-top:28px }
 .exchange dt { color:var(--grey) }
 .exchange dd { margin:0; overflow-wrap:anywhere }
+
+/* 联系我 */
+.contacts { list-style:none; margin:0; padding:0; border-top:1px solid var(--hair) }
+.contacts li { display:flex; align-items:center; gap:22px; border-bottom:1px solid var(--hair) }
+.contacts a {
+  flex:1; min-width:0; display:grid; grid-template-columns:24px 96px 1fr auto;
+  gap:18px; align-items:center; padding:26px 0;
+}
+.contacts svg,.contact-action { color:var(--blue) }
+.contact-name { font-weight:600 }
+.contacts strong { font-size:19px; font-weight:500; overflow-wrap:anywhere }
+.contact-action,.contacts button { font-size:14px }
+.contact-action { transition:transform .2s }
+.contacts a:is(:hover,:focus-visible) .contact-action { transform:translateX(4px) }
+.contacts button { background:var(--wash); color:var(--blue); border-radius:6px; padding:8px 12px; min-width:68px }
+.contacts button:hover { background:var(--blue); color:var(--paper) }
+@media(max-width:760px) {
+  .contacts li { gap:10px }
+  .contacts a { grid-template-columns:auto 1fr; gap:6px 10px; padding:20px 0 }
+  .contacts svg { width:19px }
+  .contacts strong { grid-column:1/-1; font-size:15px }
+  .contact-action { display:none }
+  .contacts button { min-width:58px; font-size:13px; padding:10px 8px }
+}
 
 /* 搜索与图片预览 */
 body:has(dialog[open]) { overflow:hidden }

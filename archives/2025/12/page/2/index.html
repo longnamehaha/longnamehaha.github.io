@@ -22,17 +22,23 @@
     let preferred;
     try { preferred = localStorage.getItem('wusong-theme'); } catch {}
     document.documentElement.dataset.theme = preferred || (systemDark.matches ? 'dark' : 'light');
+    try {
+      if (localStorage.getItem('wusong-motion') === 'off') document.documentElement.dataset.motion = 'off';
+    } catch {}
   </script>
   <link rel="stylesheet" href="/css/main.css">
+  <link rel="stylesheet" href="/css/motion.css">
   <script src="/js/wusong.js" defer></script>
+  <script src="/js/motion.js" defer></script>
 <meta name="generator" content="Hexo 8.1.1"></head>
 <body id="top" class="inner">
   <a class="skip" href="#main">跳至正文</a>
   <div class="progress" aria-hidden="true"></div>
   <header class="mast">
+    
     <div class="wrap">
       <nav class="navigation" aria-label="主导航">
-        <a class="brand" href="/">
+        <a class="brand" href="/" aria-label="longnamehaha 首页">
           <svg viewBox="0 0 44 36" width="40" height="35" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" aria-hidden="true">
             <circle cx="32" cy="8" r="3.3" stroke="none" fill="currentColor"/>
             <path d="M2 29 17 7l8 12 4-6 13 16H2Zm9 0 10-15m-2 15 7-11m-3 5 5 6"/>
@@ -49,6 +55,8 @@
             <a href="/categories/" >分类</a>
           
             <a href="/links/" >友链</a>
+          
+            <a href="/contact/" >联系我</a>
           
         </div>
         <div class="tools">
@@ -67,7 +75,7 @@
       
     </div>
   </header>
-  <main id="main" class="wrap">
+  <main id="main" class="wrap" tabindex="-1">
 <div class="section-head">
   
   <h1>2025 / 12</h1>
@@ -85,12 +93,13 @@
   </a>
 
 
+  
   <nav class="pager" aria-label="翻页"><a class="extend prev" rel="prev" href="/archives/2025/12/">← 上一页</a><a class="page-number" href="/archives/2025/12/">1</a><span class="page-number current">2</span></nav>
 
 </div>
 </main>
   <footer class="wrap footer">
-    <div>© 2026 <a href="https://github.com/longnamehaha" rel="me noopener" target="_blank">longnamehaha · GitHub</a></div>
+    <div>© 2026 <a href="https://github.com/longnamehaha" rel="me noopener" target="_blank">longnamehaha · GitHub</a> · <a href="/contact/">联系我</a></div>
     <div class="stats">
       <a href="/archives/">33 篇笔记</a>
       <a href="/categories/">6 分类</a>
