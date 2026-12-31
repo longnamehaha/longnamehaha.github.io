@@ -175,10 +175,35 @@
     
       <h2>评论</h2>
     
-    <div class="utterances-container" data-repo="longnamehaha/longnamehaha.github.io"
+    
+      
+        <div class="comment-modes" role="group" aria-label="评论方式">
+          <button aria-controls="guest" aria-pressed="true">匿名留言</button>
+          <button aria-controls="github-comments" aria-pressed="false">GitHub 评论</button>
+        </div>
+      
+      <div id="guest" data-api="https://longnamehaha-blog-comments.guest-comments.workers.dev/comments" data-page="/2026/03/11/%E5%90%84%E7%B1%BB%E6%8D%9F%E5%A4%B1%E5%87%BD%E6%95%B0/">
+        <form>
+          <input name="nickname" aria-label="昵称（选填）" maxlength="24" placeholder="昵称（选填，留空匿名）" autocomplete="off">
+          <input name="website" hidden tabindex="-1" autocomplete="off">
+          <textarea name="message" aria-label="留言内容" rows="4" maxlength="1000" placeholder="写下你的想法…" required></textarea>
+          <div class="guest-actions">
+            <span class="comment-status">无需登录，留言将直接公开</span>
+            <button type="submit" disabled>发布留言</button>
+          </div>
+        </form>
+        <p class="comment-status" role="status"></p>
+        <div class="guest-list"></div>
+        <button class="guest-more" hidden>加载更多</button>
+      </div>
+      <script src="/js/guest-comments.js" defer></script>
+    
+    
+    <div id="github-comments" hidden class="utterances-container" data-repo="longnamehaha/longnamehaha.github.io"
       data-issue-term="pathname" data-label="这是评论">
       <p class="comment-status">正在加载评论…</p>
     </div>
+    
   </section>
 
 

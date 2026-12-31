@@ -73,7 +73,9 @@
   }
 
   const comments = $('.utterances-container');
-  if (comments) {
+  function loadGitHub() {
+    if (!comments || comments.dataset.loaded) return;
+    comments.dataset.loaded = 'true';
     const script = document.createElement('script');
     script.src = 'https://utteranc.es/client.js';
     script.async = true;
@@ -98,6 +100,19 @@
     };
     comments.append(script);
   }
+  const modes = all('.comment-modes button');
+  for (const button of modes) {
+    button.onclick = () => {
+      for (const mode of modes) {
+        const active = mode === button;
+        mode.setAttribute('aria-pressed', String(active));
+        document.getElementById(mode.getAttribute('aria-controls')).hidden = !active;
+      }
+      if (!comments.hidden) loadGitHub();
+    };
+  }
+  if (comments && !comments.hidden) loadGitHub();
+  if (new URLSearchParams(location.search).has('utterances')) modes[1]?.click();
 
   const menu = $('#menu'), toggle = $('#menu-toggle');
   function showMenu(open) {
@@ -252,7 +267,8 @@
     if (viewer.open) {
       if (e.key === 'ArrowRight') showImage(active+1);
       if (e.key === 'ArrowLeft') showImage(active-1);
-    } else if (e.key === '/' && !search.open && !e.ctrlKey && !e.metaKey) {
+    } else if (e.key === '/' && !search.open && !e.ctrlKey && !e.metaKey &&
+               !e.target.closest('input,textarea,[contenteditable]')) {
       e.preventDefault();
       openSearch();
     }
