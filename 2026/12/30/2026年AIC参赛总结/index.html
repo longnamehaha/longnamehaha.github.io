@@ -16,7 +16,7 @@
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://longnamehaha.github.io/images/AIC2026.png">
 <meta property="article:published_time" content="2026-12-30T08:38:25.000Z">
-<meta property="article:modified_time" content="2026-12-30T09:08:08.212Z">
+<meta property="article:modified_time" content="2026-12-31T11:22:38.007Z">
 <meta property="article:author" content="longnamehaha">
 <meta property="article:tag" content="CLIP">
 <meta property="article:tag" content="图像分类">
@@ -92,6 +92,8 @@
         <a href="/categories/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/">深度学习</a>
         <time datetime="2026-12-30T08:38:25.000Z">2026.12.30</time>
         
+          <time datetime="2026-12-31T11:22:38.007Z">更新于 2026.12.31</time>
+        
         
           <span id="busuanzi_container_page_pv">阅读 <span id="busuanzi_value_page_pv">—</span></span>
         
@@ -104,7 +106,7 @@
 <p><img src="/images/AIC2026.png" alt="东南大学 AIC 总决赛现场"></p>
 <h1 id="赛题介绍">赛题介绍</h1>
 <p>我们选的是算法挑战赛的<strong>面向噪声标签数据的细粒度图像识别鲁棒微调</strong>。任务是对自然动植物图像做单标签分类，复赛有750类，半决赛有500类。赛题限定使用 CLIP ViT-B/32 作为骨干网络，禁止引入额外数据集和多模型集成，线上以 Top-1 准确率评测。</p>
-<p>训练集来自网络，既有错标，也存在明显的长尾分布。细粒度分类中，相近类别的差异可能集中在局部纹理上。这给样本筛选带来了一个问题，<strong>高损失样本里既有错标样本，也有模型尚未学好的难样本</strong>。如果按损失大小直接过滤，原本样本就少的尾部类别可能进一步丢失有效监督。</p>
+<p>赛题提供的训练集本身就含有标签噪声，复赛和半决赛中各类别的样本量还呈明显的长尾分布。细粒度分类中，相近类别的差异可能只体现在局部纹理上，因此<strong>高损失样本里既有错标样本，也有模型尚未学好的难样本</strong>。直接过滤高损失样本，可能会让尾部类别损失更多有效样本。</p>
 <h1 id="模型设计与训练">模型设计与训练</h1>
 <h2 id="CLS-与协方差池化双分支">CLS 与协方差池化双分支</h2>
 <p>我们保留了 CLIP 的全局特征，用投影后的512维 CLS 向量接一个线性分类头。同时从视觉编码器末层取出 patch token，增加一个协方差池化分支，显式建模<strong>同一张图内不同特征通道在各个空间位置上的共同变化</strong>。</p>
@@ -156,7 +158,7 @@
 <p>迭代3轮后，有些类别在大量样本上的得分仍然偏高。我们按类别做了一次分位数校正。设 <code>scores</code> 的行对应测试图，列对应类别，最后两步可以写成</p>
 <figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">offset = quantile(scores, <span class="number">0.98</span>, dim=<span class="number">0</span>)  <span class="comment"># 每个类别一个偏移量</span></span><br><span class="line">pred = (scores - offset).argmax(dim=<span class="number">1</span>)</span><br></pre></td></tr></table></figure>
 <h1 id="参赛总结">参赛总结</h1>
-<p>复赛和半决赛的线上最高分分别为 <strong>79.1876</strong> 和 <strong>78.733141</strong>。两个阶段的类别和数据分布都有变化，分数不适合直接用来判断两版方案的优劣。</p>
+<p>复赛和半决赛的线上最高分分别为 <strong>79.1876</strong> 和 <strong>78.733141</strong>。</p>
 <p>准备答辩时，我重新梳理了一遍单图预测和整批推理的区别。提取特征时，<code>batch_size</code> 主要影响显存占用和吞吐量。到了后处理阶段，PCA 的投影方向、类别中心和上面的 <code>offset</code> 都依赖整批数据。<strong>特征可以分批提取，后处理需要汇总后统一计算。</strong> 这也解释了开头提到的现象。如果换成单图在线服务，还需要单独评估只使用双头输出时的效果。</p>
 <p>这次比较遗憾的是消融实验没做全。回头看，我缓存了融合概率，却没有单独保留两个分类头的输出。下次会把两路概率分开存，固定模型权重、特征和后处理流程，只切换 CLS 概率与双头融合概率。这样就能直接比较概率融合带来的变化，也不用重新跑一遍多尺度推理。</p></div>
     <div class="post-tags">
