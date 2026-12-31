@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>大创中期答辩小记 | longnamehaha</title>
+  <link rel="canonical" href="https://longnamehaha.github.io/2026/12/05/%E5%A4%A7%E5%88%9B%E4%B8%AD%E6%9C%9F%E7%AD%94%E8%BE%A9%E5%B0%8F%E8%AE%B0/">
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+  <meta name="description" content="把预测线宽换成实测值，黑洞质量估计的误差降了一半。这个结果能说明什么？">
+<meta property="og:type" content="article">
+<meta property="og:title" content="大创中期答辩小记">
+<meta property="og:url" content="https://longnamehaha.github.io/2026/12/05/%E5%A4%A7%E5%88%9B%E4%B8%AD%E6%9C%9F%E7%AD%94%E8%BE%A9%E5%B0%8F%E8%AE%B0/index.html">
+<meta property="og:site_name" content="longnamehaha的自学笔记">
+<meta property="og:description" content="把预测线宽换成实测值，黑洞质量估计的误差降了一半。这个结果能说明什么？">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://longnamehaha.github.io/images/mbh-five-bands.png">
+<meta property="article:published_time" content="2026-12-04T16:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-04T16:00:00.000Z">
+<meta property="article:author" content="longnamehaha">
+<meta property="article:tag" content="大创">
+<meta property="article:tag" content="深度学习">
+<meta property="article:tag" content="类星体">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://longnamehaha.github.io/images/mbh-five-bands.png">
+  <script>
+    // 在加载样式前读取偏好，避免深色页面闪白。
+    const systemDark = matchMedia('(prefers-color-scheme: dark)');
+    let preferred;
+    try { preferred = localStorage.getItem('wusong-theme'); } catch {}
+    document.documentElement.dataset.theme = preferred || (systemDark.matches ? 'dark' : 'light');
+    try {
+      if (localStorage.getItem('wusong-motion') === 'off') document.documentElement.dataset.motion = 'off';
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="stylesheet" href="/css/motion.css">
+  <script src="/js/wusong.js" defer></script>
+  
+<meta name="generator" content="Hexo 8.1.1"></head>
+<body id="top" class="post">
+  <a class="skip" href="#main">跳至正文</a>
+  <div class="progress" aria-hidden="true"></div>
+  <header class="mast">
+    
+    <div class="wrap">
+      <nav class="navigation" aria-label="主导航">
+        <a class="brand" href="/" aria-label="longnamehaha 首页">
+          <svg viewBox="0 0 44 36" width="40" height="35" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="32" cy="8" r="3.3" stroke="none" fill="currentColor"/>
+            <path d="M2 29 17 7l8 12 4-6 13 16H2Zm9 0 10-15m-2 15 7-11m-3 5 5 6"/>
+          </svg>longnamehaha
+        </a>
+        <div class="menu" id="menu">
+          
+            <a href="/" >首页</a>
+          
+            <a href="/archives/" >归档</a>
+          
+            <a href="/tags/" >标签</a>
+          
+            <a href="/categories/" >分类</a>
+          
+            <a href="/links/" >友链</a>
+          
+            <a href="/contact/" >联系我</a>
+          
+        </div>
+        <div class="tools">
+          <button id="search-open" aria-label="搜索" title="搜索（/）">
+            <svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.4"/><path d="m16 16 5 5"/></svg>
+          </button>
+          <button id="mode" aria-label="切换深色模式">
+            <svg class="moon" viewBox="0 0 24 24"><path d="M20.9 13.3A9 9 0 0 1 10.7 3 9 9 0 1 0 20.9 13.3Z"/></svg>
+            <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.2 2.2m11.6 11.6L20 20M4 20l2.2-2.2M17.8 6.2 20 4"/></svg>
+          </button>
+          <button id="menu-toggle" aria-controls="menu" aria-expanded="false" aria-label="导航菜单">
+            <svg viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20"/></svg>
+          </button>
+        </div>
+      </nav>
+      
+    </div>
+  </header>
+  
+  <main id="main" class="wrap" tabindex="-1">
+<div class="reading ">
+  <article>
+    <div class="heading">
+      <div class="meta">
+        <a href="/categories/%E9%9A%8F%E7%AC%94/">随笔</a>
+        <time datetime="2026-12-04T16:00:00.000Z">2026.12.05</time>
+        
+        
+          <span id="busuanzi_container_page_pv">阅读 <span id="busuanzi_value_page_pv">—</span></span>
+        
+        <a href="#comments">评论 ↓</a>
+      </div>
+      <h1>大创中期答辩小记</h1>
+    </div>
+    <details class="mobile-toc"><summary>文章目录</summary><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%B8%AD%E6%9C%9F%E5%81%9A%E4%BA%86%E4%BA%9B%E4%BB%80%E4%B9%88"><span class="toc-text">中期做了些什么</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E7%94%9F%E6%88%90%E7%9A%84%E5%85%89%E8%B0%B1%E7%89%B9%E5%BE%81%E6%9C%89%E7%94%A8%E5%90%97"><span class="toc-text">生成的光谱特征有用吗</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E6%8A%8A%E7%BA%BF%E5%AE%BD%E5%8D%95%E7%8B%AC%E6%8D%A2%E6%8E%89"><span class="toc-text">把线宽单独换掉</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%B8%80%E7%82%B9%E6%94%B6%E8%8E%B7%E5%92%8C%E5%90%8E%E7%BB%AD%E5%B7%A5%E4%BD%9C"><span class="toc-text">一点收获和后续工作</span></a></li></ol></details>
+    <div class="body post-body" id="more"><p>昨天完成了我们省级大创项目《窥核寻异——多模态生成建模下星系核的黑洞参数估计》的中期答辩。这次由我代表小组汇报。</p>
+<p>十月份去南京天光所旁听回来，我在<a href="/2026/10/25/%E7%B1%BB%E6%98%9F%E4%BD%93%E7%A0%94%E7%A9%B6%E4%BA%A4%E6%B5%81%E4%BC%9A%E6%97%81%E5%90%AC%E9%9A%8F%E8%AE%B0/">上一篇随记</a>里留了一个问题。原始光谱和重建光谱整体上看起来很像，放大到某一条发射线，它们的半高全宽还会这么接近吗？</p>
+<p>这次准备答辩，我们把这个问题往下推了一步。<strong>假如能把线宽预测得更准，黑洞质量的估计误差能降多少？</strong></p>
+<h1 id="中期做了些什么">中期做了些什么</h1>
+<p>我们希望在缺少光谱观测的情况下，利用更容易获取的多波段图像和测光数据，估计类星体中心的黑洞质量。这里用作标签的是星表中根据光谱推算的单历元维里质量。</p>
+<p>前段时间我们把 SDSS DR16Q 主表和光谱性质星表做了匹配，按天体逐一对齐图像、测光、光谱和质量标签，整理出了 647,793 条多模态记录。下面是答辩 PPT 里用来检查图像裁剪位置的一张图，每行是同一颗类星体在五个波段下的成像。</p>
+<p><img src="/images/mbh-five-bands.png" alt="四颗类星体在 u、g、r、i、z 五个波段下的图像，红色十字标出裁剪中心"></p>
+<p>这批新数据留给后续统一实验。中期汇报的几组实验用的是之前整理的不同样本，下面只比较同一组里的结果。</p>
+<p>我们尝试了链式回归，先预测红移和光度，再把预测值和原始测光一起送进质量回归模型。和直接用测光回归相比，四组对照中质量对数的 RMSE 都略有下降，降幅在 0.002 到 0.007 dex 之间。这篇想多写一点的，倒是另外几组没达到预期的实验。</p>
+<h1 id="生成的光谱特征有用吗">生成的光谱特征有用吗</h1>
+<p>我们先用自编码器把实测光谱压缩到 64 维，再分别以测光和五波段图像为条件，用扩散模型生成这 64 维特征。最后把生成特征和原始测光拼接起来，回归黑洞质量的对数。</p>
+<p>固定 1,370 个测试对象和 18 维测光输入，只改变额外加入的特征，结果如下。</p>
+<table>
+<thead>
+<tr>
+<th>额外输入</th>
+<th style="text-align:right">质量对数的 RMSE（dex）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>无，仅用测光</td>
+<td style="text-align:right">0.453</td>
+</tr>
+<tr>
+<td>由测光生成的光谱特征</td>
+<td style="text-align:right">0.474</td>
+</tr>
+<tr>
+<td>由图像生成的光谱特征</td>
+<td style="text-align:right">0.490</td>
+</tr>
+<tr>
+<td>从实测光谱提取的特征</td>
+<td style="text-align:right">0.366</td>
+</tr>
+</tbody>
+</table>
+<p>两种生成特征加进去，误差反而都变大了。最后一行倒是给了我们一个继续做下去的理由。实测光谱压缩到 64 维后，里面依然有对质量估计有用的信息。那生成的 64 维特征里，究竟缺了什么？</p>
+<p>我们试着从这两种来源的特征中分别预测线宽。以 C IV 发射线为例，用实测光谱特征时，线宽对数的 RMSE 为 0.119 dex，换成生成特征后升到了 0.279 dex。Mg II 也有类似的现象。</p>
+<h1 id="把线宽单独换掉">把线宽单独换掉</h1>
+<p>固定谱线种类和连续谱光度时，维里质量与发射线半高全宽的平方成正比。也就是说，线宽高估 10%，算出来的质量就会高出 21%。</p>
+<p>我们在另一组 4,096 个天体上做了个替换实验。先用测光和图像预测各项物理量，代入维里公式计算质量。然后保持其余项不变，每次只把其中一项换成星表里的实测值，缺失时沿用预测值。</p>
+<p>全部用预测值时，质量对数的 RMSE 是 0.358 dex。只换入实测连续谱光度，降到 0.343 dex。<strong>只换入实测线宽，降到了 0.179 dex。</strong></p>
+<p>准备答辩时，我觉得这页最容易讲偏。只说“误差下降了 50%”，听起来像是模型精度有了很大提升。但对于一颗没有实测光谱的类星体，我们恰好拿不到这个线宽。0.179 dex 这个数字的价值在于，它让我们有理由优先去改进线宽预测。</p>
+<h1 id="一点收获和后续工作">一点收获和后续工作</h1>
+<p>后来我们还给每颗类星体生成了 20 组候选特征，挑出线宽最接近测光预测值的一组，再用它的线宽算质量。结果和直接用预测线宽算质量几乎一样。回头看，<strong>候选多了，筛选的依据还是原来那个误差较大的预测值。</strong></p>
+<p>这次整理 PPT，我发现给实验结果表多加一列“预测时能拿到哪些数据”很有必要。比如上面的 0.179 dex，旁边标上“用到了实测线宽”，就很难再把它当成只靠图像和测光能做到的精度了。</p>
+<p>接下来我们准备在新数据上统一划分，先检查光谱压缩和条件生成这两步分别损失了多少线宽信息，再尝试把线宽预测作为辅助任务加进训练。到时候除了看线宽误差，还得回到最初那张表，看看加上生成特征后，能不能超过仅用测光的基线。</p></div>
+    <div class="post-tags">
+      
+        <a href="/tags/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/" rel="tag"># 深度学习</a>
+      
+        <a href="/tags/%E5%A4%A7%E5%88%9B/" rel="tag"># 大创</a>
+      
+        <a href="/tags/%E7%B1%BB%E6%98%9F%E4%BD%93/" rel="tag"># 类星体</a>
+      
+    </div>
+    <nav class="neighbors" aria-label="相邻文章">
+      <a rel="prev" href="/2026/10/25/%E7%B1%BB%E6%98%9F%E4%BD%93%E7%A0%94%E7%A9%B6%E4%BA%A4%E6%B5%81%E4%BC%9A%E6%97%81%E5%90%AC%E9%9A%8F%E8%AE%B0/">← 类星体研究交流会旁听随记</a>
+      <a rel="next" href="/2026/12/30/2026%E5%B9%B4AIC%E5%8F%82%E8%B5%9B%E6%80%BB%E7%BB%93/">2026年AIC参赛总结 →</a>
+    </nav>
+    
+  <section id="comments" aria-label="评论">
+    
+      <h2>评论</h2>
+    
+    <div class="utterances-container" data-repo="longnamehaha/longnamehaha.github.io"
+      data-issue-term="pathname" data-label="这是评论">
+      <p class="comment-status">正在加载评论…</p>
+    </div>
+  </section>
+
+
+  </article>
+  <aside><strong>文章目录</strong><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%B8%AD%E6%9C%9F%E5%81%9A%E4%BA%86%E4%BA%9B%E4%BB%80%E4%B9%88"><span class="toc-text">中期做了些什么</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E7%94%9F%E6%88%90%E7%9A%84%E5%85%89%E8%B0%B1%E7%89%B9%E5%BE%81%E6%9C%89%E7%94%A8%E5%90%97"><span class="toc-text">生成的光谱特征有用吗</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E6%8A%8A%E7%BA%BF%E5%AE%BD%E5%8D%95%E7%8B%AC%E6%8D%A2%E6%8E%89"><span class="toc-text">把线宽单独换掉</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%B8%80%E7%82%B9%E6%94%B6%E8%8E%B7%E5%92%8C%E5%90%8E%E7%BB%AD%E5%B7%A5%E4%BD%9C"><span class="toc-text">一点收获和后续工作</span></a></li></ol></aside>
+</div>
+</main>
+  <footer class="wrap footer">
+    <div>© 2026 <a href="https://github.com/longnamehaha" rel="me noopener" target="_blank">longnamehaha · GitHub</a> · <a href="/contact/">联系我</a></div>
+    <div class="stats">
+      <a href="/archives/">36 篇笔记</a>
+      <a href="/categories/">7 分类</a>
+      <a href="/tags/">61 标签</a>
+      
+        <span id="busuanzi_container_site_uv">访客 <span id="busuanzi_value_site_uv">—</span></span>
+        <span id="busuanzi_container_site_pv">访问 <span id="busuanzi_value_site_pv">—</span></span>
+      
+    </div>
+    <a href="#top">回到顶部 ↑</a>
+  </footer>
+  
+  <a class="to-top" href="#top" aria-label="返回顶部" hidden>↑</a>
+  <dialog id="search" aria-label="搜索笔记" data-index="/search.xml">
+    <div class="find"><input type="search" placeholder="搜索标题、正文、分类或标签" aria-label="搜索笔记" autofocus>
+      <button aria-label="关闭搜索">关闭</button></div>
+    <div class="results" aria-live="polite"></div>
+  </dialog>
+  <dialog id="viewer" aria-label="图片预览">
+    <button aria-label="关闭图片">×</button><img alt=""><div><button data-step="-1">← 上一张</button>
+    <button data-step="1">下一张 →</button></div>
+  </dialog>
+  
+</body>
+</html>
