@@ -107,8 +107,12 @@
 .motion-switch:hover { color:var(--paper); background:var(--blue); border-color:var(--blue) }
 .motion-switch .play,[data-motion=off] .motion-switch .pause { display:none }
 [data-motion=off] .motion-switch .play { display:inline }
-.cover + main { padding-top:18px }
-.cover + main .topics { margin-top:0 }
+/* 列表和页脚属于同一块长内容，块内仍可自由滚动。 */
+:root:has(.home > .cover) { scroll-snap-type:y mandatory }
+.cover,.notes-screen { scroll-snap-align:start; scroll-snap-stop:always }
+.notes-screen { min-height:100vh; display:flow-root }
+.notes-screen main { padding-top:18px }
+.notes-screen .topics { margin-top:0 }
 
 /* 列表保持原有尺寸，突出当前行，不挤动相邻文章。 */
 .row { position:relative; isolation:isolate; --glint:#a7cdea67; --edge:22px }

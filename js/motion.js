@@ -21,19 +21,51 @@
 
   const cover = document.querySelector('.cover');
   if (!cover) return;
-  const toggle = cover.querySelector('.motion-switch');
-  const forest = cover.querySelector('.forest');
-  const canvas = cover.querySelector('.snow');
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return;
+
+  // A small wheel step alone would snap back to the current screen.
+  let destination = null;
+  let lastStep = -Infinity;
+  function turnPage(top) {
+    destination = top;
+    window.scrollTo({top, behavior:enabled() ? 'smooth' : 'instant'});
+  }
+  window.addEventListener('wheel', event => {
+    if (!event.cancelable || event.defaultPrevented || event.ctrlKey || event.metaKey ||
+        event.shiftKey || event.altKey || Math.abs(event.deltaY) <= Math.abs(event.deltaX) ||
+        document.querySelector('dialog[open]')) return;
+
+    const edge = list.offsetTop;
+    // Allow normal scrolling in the notes and within an oversized cover.
+    if (scrollY > edge + 1 || scrollY < edge - innerHeight - 1) return;
+
+    const target = event.deltaY > 0 ? edge : 0;
+    const now = performance.now();
+    const between = scrollY > 1 && scrollY < edge - 1;
+    // Absorb the rest of this gesture, including trackpad momentum.
+    if (destination === target && (now - lastStep < 120 || between)) {
+      event.preventDefault();
+      lastStep = now;
+      return;
+    }
+    if (Math.abs(scrollY - target) <= 1) return;
+    event.preventDefault();
+    lastStep = now;
+    turnPage(target);
+  }, {passive:false});
+
   const jump = cover.querySelector('.descend');
   jump.addEventListener('click', event => {
     if (!enabled() || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     list.focus({preventScroll:true});
-    list.scrollIntoView({behavior:'smooth'});
+    turnPage(list.offsetTop);
   });
 
+  const toggle = cover.querySelector('.motion-switch');
+  const forest = cover.querySelector('.forest');
+  const canvas = cover.querySelector('.snow');
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
   let width, height, flakes = [];
   function resize() {
     width = canvas.clientWidth;
